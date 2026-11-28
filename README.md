@@ -225,7 +225,6 @@ define('RECAPTCHA_SECRET_KEY', 'YOUR_RECAPTCHA_SECRET_KEY');
 
 All users — Students, Professors, Security Personnel, and Administrators — sign in through the same gateway at `http://localhost/Retrieva/auth/login.php`.
 
-**[Insert Screenshot: Login Page]**
 
 #### Option A: Email and Password Sign-In (With TOTP)
 
@@ -243,7 +242,6 @@ All users — Students, Professors, Security Personnel, and Administrators — s
    - Copy the 6-digit code from the email and click **Paste Code** (or type the digits into the boxes).
 8. Click **Verify Code** to enter your Dashboard.
 
-**[Insert Screenshot: Two-Factor Security Verification Page]**
 
 #### Option B: Google Sign-In (@umak.edu.ph)
 
@@ -280,9 +278,7 @@ After signing in, users land on the Dashboard. The interface adapts automaticall
   - **Quick Actions:** Role-specific shortcut buttons.
   - **All Systems Secure & Integrations Status** *(Admin / Security; Integrations card is Admin-only):* Displays Google OAuth and live Pusher WebSocket connection status.
 
-**[Insert Screenshot: Admin Dashboard]**
 
-**[Insert Screenshot: Student Dashboard]**
 
 ### 4.3 User Management
 
@@ -306,7 +302,6 @@ Retrieva does not include a separate User Management CRUD page for creating, edi
 3. Click **Submit Report**. Admin and Security staff receive a notification of the new report.
 4. *(Students)* Click **My Reports** to view your submitted reports, click **Mark Resolved** when recovered, or **Delete** a report while its status is still *Searching*.
 
-**[Insert Screenshot: Lost Items Reporting Form]**
 
 #### 2. Viewing Found Items
 
@@ -320,7 +315,6 @@ Retrieva does not include a separate User Management CRUD page for creating, edi
 3. Click **Log Found Item**. The status starts as *Unclaimed*, and users are notified.
 4. From the **All Found Items** table, authorized staff can also click **Dispose** (with confirmation modal) on unclaimed items or **Delete** a record.
 
-**[Insert Screenshot: Found Items Management Page]**
 
 #### 4. Reviewing and Matching Items (Admin & Security Only)
 
@@ -336,7 +330,6 @@ Retrieva does not include a separate User Management CRUD page for creating, edi
 3. In the **Claim** column, type a specific **Identifying detail** proving ownership (for example, unique stickers, serial number, or contents).
 4. Click **Claim**. The item is locked as *Pending Verification*, and Admin/Security staff are notified.
 
-**[Insert Screenshot: Student Claims Page]**
 
 #### 6. Reviewing and Approving or Rejecting Claims (Admin & Security Only)
 
@@ -350,7 +343,6 @@ Retrieva does not include a separate User Management CRUD page for creating, edi
    - **Flag** — Moves a *Pending* claim to *Manual Review* for closer inspection.
    - **Reject** — Marks the claim *Rejected* and returns the found item to *Unclaimed*.
 
-**[Insert Screenshot: Pending Verifications Page]**
 
 #### 7. QR Pickup Verification & Confirming Item Return
 
@@ -362,7 +354,6 @@ Retrieva does not include a separate User Management CRUD page for creating, edi
 2. Click **Start Camera** (select camera if multiple are available) and point it at the claimant's QR code, **or** paste the 64-character hexadecimal token into **Manual QR Token Fallback** and click **Verify Token**.
 3. The system verifies the token in a database transaction, marks the pickup timestamp and verifying staff member, displays the Verification Result card, updates the Pickup Queue & Recent Verifications table, and notifies the claimant that the item has been picked up. Each QR code can only be used once.
 
-**[Insert Screenshot: QR Pickup Verification Page]**
 
 ### 4.5 Search
 
@@ -387,7 +378,6 @@ Authorized Admin and Security users click **Reports & Export** in the sidebar.
 3. Click **Reset Filters** to clear all active filters.
 4. Click **Export CSV** to download a spreadsheet-safe UTF-8 CSV file, or **Export PDF** to download a formatted PDF report generated with Dompdf.
 
-**[Insert Screenshot: Reports and Export Page]**
 
 ### 4.7 Logout
 
@@ -463,7 +453,6 @@ The Audit Trail module is restricted exclusively to the `admin` role.
 
 > **Importance:** Regular monitoring helps Administrators detect brute-force login attempts, verify staff claim approvals and QR pickups, and audit exported reports.
 
-**[Insert Screenshot: Admin Audit Trail Page]**
 
 ### 5.5 Backup
 
