@@ -14,6 +14,8 @@
 
 Retrieva is a prototype web-based Campus Lost and Found Platform designed for the University of Makati (UMak). It centralizes the recording, verification, and tracking of lost-item reports, found-item logs, ownership claims, and item pickups across campus.
 
+The platform follows a structured end-to-end workflow: Students and Professors submit lost-item reports or browse unclaimed found items to file a claim, while authorized Security Personnel and Administrators log turned-in items, review and approve claims, and confirm item returns through a single-use QR pickup system. Real-time notifications, analytics dashboards, and exportable reports keep all transactions transparent and accountable across all campus roles.
+
 The platform follows a structured end-to-end workflow:
 
 - **Reporting or Logging Items:** Students and Professors submit lost-item reports, while authorized Security Personnel and Administrators log items turned in to campus custody.
