@@ -82,7 +82,11 @@ if ($pendingNotif) {
 </div>
 
 <!-- Pusher Client Library -->
-<script>window.RETRIEVA_USER_ID = <?= isset($user['id']) ? (int)$user['id'] : 'null' ?>;</script>
+<script>
+  window.RETRIEVA_USER_ID = <?= isset($user['id']) ? (int)$user['id'] : 'null' ?>;
+  window.RETRIEVA_PUSHER_KEY = <?= json_encode(defined('PUSHER_KEY') ? PUSHER_KEY : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  window.RETRIEVA_PUSHER_CLUSTER = <?= json_encode(defined('PUSHER_CLUSTER') ? PUSHER_CLUSTER : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+</script>
 <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
 <?php if ($pendingNotif): ?>
 <script>

@@ -446,9 +446,15 @@ function initPusherNotifications() {
   const userId = window.RETRIEVA_USER_ID;
   const role = document.body?.dataset?.role || 'student';
   const isStaff = role === 'admin' || role === 'security';
+  const pusherKey = window.RETRIEVA_PUSHER_KEY || '';
+  const pusherCluster = window.RETRIEVA_PUSHER_CLUSTER || '';
 
-  const pusher = new Pusher('37ca687c653f5f52a830', {
-    cluster: 'eu',
+  if (!pusherKey || !pusherCluster) {
+    return;
+  }
+
+  const pusher = new Pusher(pusherKey, {
+    cluster: pusherCluster,
     forceTLS: true,
     authEndpoint: '../database/pusher_auth.php',
   });

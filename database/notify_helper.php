@@ -2,25 +2,24 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/env_helper.php';
 
 $autoloader = __DIR__ . '/../vendor/autoload.php';
 if (file_exists($autoloader)) {
     require_once $autoloader;
 }
 
-if (!defined('PUSHER_APP_ID')) {
-    define('PUSHER_APP_ID', '2190919');
-    define('PUSHER_KEY', '37ca687c653f5f52a830');
-    define('PUSHER_SECRET', '3490c00f428c3a676313');
-    define('PUSHER_CLUSTER', 'eu');
-}
+retrieva_define_pusher_constants();
 
 /**
- * Returns a shared Pusher\Pusher instance or null if SDK is unavailable.
+ * Returns a shared Pusher\Pusher instance or null if SDK is unavailable or unconfigured.
  */
 function get_pusher_client(): ?Pusher\Pusher {
     static $client = null;
     if ($client === null && class_exists('Pusher\Pusher')) {
+        if (PUSHER_KEY === '' || PUSHER_SECRET === '' || PUSHER_APP_ID === '' || PUSHER_CLUSTER === '') {
+            return null;
+        }
         $client = new Pusher\Pusher(
             PUSHER_KEY,
             PUSHER_SECRET,
